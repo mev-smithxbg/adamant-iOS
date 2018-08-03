@@ -9,7 +9,20 @@
 import Foundation
 import Lisk
 
-protocol LskApiServiceProtocol: class {
+// MARK: - Notifications
+extension Notification.Name {
+	struct LskApiService {
+		/// Raised when user has logged out.
+		static let userLoggedOut = Notification.Name("adamant.lskApiService.userHasLoggedOut")
+		
+		/// Raised when user has successfully logged in.
+		static let userLoggedIn = Notification.Name("adamant.lskApiService.userHasLoggedIn")
+		
+		private init() {}
+	}
+}
+
+protocol LskApiService: class {
     
     var account: LskAccount? { get }
     
