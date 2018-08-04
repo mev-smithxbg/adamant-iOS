@@ -9,7 +9,9 @@
 import Foundation
 
 class EthWalletService: WalletService {
+	// MARK: - Constants
 	typealias wallet = EthWallet
+	let transactionFee: Decimal = 0.0
 	
 	// MARK: - Properties
 	let enabled = true
@@ -17,5 +19,10 @@ class EthWalletService: WalletService {
 	// MARK: - Logic
 	func getAccountInfo(for address: String) -> EthWallet? {
 		return nil
+	}
+	
+	// MARK: - Tools
+	func validate(address: String) -> AddressValidationResult {
+		return .valid
 	}
 }
