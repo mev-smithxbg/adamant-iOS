@@ -7,13 +7,19 @@
 //
 
 import Foundation
-import UIKit
+import web3swift
 
 struct EthWallet: WalletAccount {
 	let address: String
 	let balance: Decimal
 	
-	// MARK: Currency
-	static var currencySymbol = "ETH"
-	static var currencyLogo = #imageLiteral(resourceName: "wallet_eth")
+	let ethAddress: EthereumAddress
+	
+	func formatBalance(format: BalanceFormat, includeCurrencySymbol: Bool) -> String {
+		if includeCurrencySymbol {
+			return "\(format.defaultFormatter.string(from: balance as NSNumber)!) \(LskWalletService.currencySymbol)"
+		} else {
+			return format.defaultFormatter.string(from: balance as NSNumber)!
+		}
+	}
 }
